@@ -72,9 +72,14 @@ export default function ContactForm() {
         <h3 className="type-section text-[28px] mt-2 mb-3">Gracias por escribirnos</h3>
         <p className="type-body">
           Recibimos tu solicitud y te responderemos a la brevedad. Si prefieres,
-          llámanos al{' '}
-          <a href={`tel:${EMPRESA.telefonoLink}`} className="text-gold">
-            {EMPRESA.telefono}
+          escríbenos por WhatsApp al{' '}
+          <a
+            href={`https://wa.me/${EMPRESA.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold"
+          >
+            {EMPRESA.whatsappTexto}
           </a>
           .
         </p>

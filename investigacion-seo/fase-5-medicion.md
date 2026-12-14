@@ -23,9 +23,9 @@ Cuenta: `G-4KN0J41YV1`. Solo se registran en `velasdevas.cl`; en local y en vist
 |---|---|---|---|
 | `add_to_pedido` | Agregar un producto al pedido | producto | Ya existía |
 | `enviar_pedido` | Enviar el pedido por WhatsApp o correo | `metodo`, `items`, `value` | Ya existía |
-| `descargar_pdf` | Descargar la lista de precios | `categoria` | Ya existía |
+| `descargar_pdf` | Descargar la lista de precios | `categoria` | Retirado el 14-12-2026; lo reemplaza `descarga_catalogo` |
 | `enviar_formulario` | Intento de envío del formulario de contacto | `rubro` | Ya existía |
-| **`descarga_catalogo`** | Junto a `descargar_pdf` | `page_path`, `categoria` | Nuevo (14-12-2026) |
+| **`descarga_catalogo`** | Descargar la lista de precios | `page_path`, `categoria` | Nuevo (14-12-2026) |
 | **`generate_lead`** | Junto a `enviar_pedido`, y cuando el formulario se envía con éxito. Desde el 14-12-2026 ya no incluye la descarga del PDF | `lead_type` (`pedido`, `formulario_contacto`); el formulario suma `rubro` (`banqueteria`, `religiosas`, `funerarias`, `otro`) | Nuevo |
 | **`click_whatsapp`** | Clic en cualquier enlace a WhatsApp | `page_path`, `pagina`, `texto` | Nuevo |
 | **`click_phone`** | Clic en un teléfono | `page_path`, `pagina`, `texto` | Nuevo |

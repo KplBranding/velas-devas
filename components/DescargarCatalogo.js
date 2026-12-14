@@ -123,7 +123,6 @@ export default function DescargarCatalogo({ className = '', pdf, categoria }) {
     }
     setEnviando(false);
     setListo(true);
-    track('descargar_pdf', { categoria });
     // Evento propio: la descarga no cuenta como generate_lead (ese queda solo
     // para el formulario de contacto y el pedido).
     track('descarga_catalogo', { page_path: window.location.pathname, categoria });
