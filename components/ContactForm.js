@@ -54,7 +54,10 @@ export default function ContactForm() {
       if (!r.ok) throw new Error();
       // Conversión: solo cuando el envío se confirmó (enviar_formulario se
       // dispara al intentar; generate_lead, al lograrlo).
-      track('generate_lead', { lead_type: 'formulario_contacto', rubro: form.rubro });
+      // rubro va sin tildes ni mayúsculas (banqueteria, religiosas, funerarias,
+      // otro) para que GA4 y Google Ads lo agrupen sin variantes.
+      const rubro = form.rubro.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      track('generate_lead', { lead_type: 'formulario_contacto', rubro });
       setEnviado(true);
     } catch {
       setError(true);

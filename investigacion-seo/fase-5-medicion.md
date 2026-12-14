@@ -11,6 +11,7 @@
 | Search Console | Pendiente | Javier |
 | Cuenta de Google Ads y enlace con GA4 | Pendiente | Javier |
 | Google Business Profile | Pendiente | Javier |
+| Bing Webmaster Tools (punto 8) | Pendiente; se hace después de Search Console | Javier |
 | Redirecciones 301 | Bloqueado: faltan las URLs del sitio Wix | — |
 | Aviso de cookies | Publicado el 18-11-2026, en modo estricto (ver punto 6) | Claude |
 
@@ -24,10 +25,11 @@ Cuenta: `G-4KN0J41YV1`. Solo se registran en `velasdevas.cl`; en local y en vist
 | `enviar_pedido` | Enviar el pedido por WhatsApp o correo | `metodo`, `items`, `value` | Ya existía |
 | `descargar_pdf` | Descargar la lista de precios | `categoria` | Ya existía |
 | `enviar_formulario` | Intento de envío del formulario de contacto | `rubro` | Ya existía |
-| **`generate_lead`** | Junto a `enviar_pedido` y `descargar_pdf`, y cuando el formulario se envía con éxito | `lead_type` (`pedido`, `descarga_pdf`, `formulario_contacto`) | Nuevo |
-| **`click_whatsapp`** | Clic en cualquier enlace a WhatsApp | `pagina`, `texto` | Nuevo |
-| **`click_phone`** | Clic en un teléfono | `pagina`, `texto` | Nuevo |
-| **`click_email`** | Clic en un correo | `pagina`, `texto` | Nuevo |
+| **`descarga_catalogo`** | Junto a `descargar_pdf` | `page_path`, `categoria` | Nuevo (14-12-2026) |
+| **`generate_lead`** | Junto a `enviar_pedido`, y cuando el formulario se envía con éxito. Desde el 14-12-2026 ya no incluye la descarga del PDF | `lead_type` (`pedido`, `formulario_contacto`); el formulario suma `rubro` (`banqueteria`, `religiosas`, `funerarias`, `otro`) | Nuevo |
+| **`click_whatsapp`** | Clic en cualquier enlace a WhatsApp | `page_path`, `pagina`, `texto` | Nuevo |
+| **`click_phone`** | Clic en un teléfono | `page_path`, `pagina`, `texto` | Nuevo |
+| **`click_email`** | Clic en un correo | `page_path`, `pagina`, `texto` | Nuevo |
 | **`click_social`** | Clic en Instagram | `pagina`, `red` | Nuevo |
 | **`select_content`** | Clic en un enlace a Contacto | `pagina`, `texto`, `zona` (`menu` o `boton`) | Nuevo |
 
@@ -42,9 +44,11 @@ En GA4 → Administrar → Eventos, marcar como **evento clave**:
 1. `generate_lead` (el principal: es el que se importa a Google Ads).
 2. `click_whatsapp` (secundario: muchos clientes B2B escriben directo).
 
-No marcar `enviar_formulario`, `enviar_pedido` ni `descargar_pdf`: ya están contados dentro de `generate_lead` y se duplicarían. Un evento nuevo tarda hasta 24 horas en aparecer en esa lista.
+No marcar `enviar_formulario` ni `enviar_pedido`: ya están contados dentro de `generate_lead` y se duplicarían. La descarga del PDF (`descarga_catalogo`) quedó fuera de `generate_lead`; marcarla como evento clave es opcional. Un evento nuevo tarda hasta 24 horas en aparecer en esa lista.
 
 ## 2. Search Console
+
+Para qué sirve: es el canal oficial entre el sitio y Google. Muestra con qué búsquedas aparece Devas, en qué posición, cuántos clics recibe y qué páginas están indexadas o tienen errores. Sin esta cuenta no se puede medir si el trabajo de SEO funciona.
 
 1. Entrar a https://search.google.com/search-console con la cuenta de Google de Devas (la misma de GA4).
 2. Agregar propiedad → tipo **Dominio** → escribir `velasdevas.cl`.
@@ -72,6 +76,8 @@ Insumos ya listos:
 
 ## 4. Google Business Profile
 
+Para qué sirve: es la ficha de la empresa en Google Maps y en el recuadro que aparece al buscar «Velas Devas». Es lo que más pesa en búsquedas locales («fábrica de velas Santiago») y una de las fuentes con que los asistentes de IA confirman que la empresa existe, dónde está y cuándo atiende.
+
 Crear o reclamar la ficha en https://business.google.com con estos datos, **idénticos** a los del sitio:
 
 | Campo | Valor |
@@ -81,9 +87,12 @@ Crear o reclamar la ficha en https://business.google.com con estos datos, **idé
 | Dirección | Av. Santa Rosa N° 6435, Bodega 11, Santiago |
 | Teléfono | +56 2 2526 3491 |
 | Sitio web | https://www.velasdevas.cl |
+| Horario | Lunes a viernes, 9:00 a 18:00 (el que publica el sitio) |
 | Año de apertura | 1992 |
 
 ⚠️ Confirmar con Devas antes de publicar la ficha: horario de atención, y si la bodega recibe público. Si no atiende público, se configura como negocio con área de servicio y se oculta la dirección.
+
+Subir el logo y entre 5 y 10 fotos reales (fábrica, productos, despacho).
 
 Google verifica la ficha por video, teléfono o carta; puede tardar varios días.
 
@@ -123,3 +132,16 @@ Recomendación: opción B antes de activar campañas. Es un elemento visual nuev
 | Costo por conversión | Google Ads |
 
 Cada trimestre: volver a exportar Keyword Planner y Search Console y ejecutar `datos-fuente/kp_merge.py`.
+
+## 8. Bing Webmaster Tools
+
+Agregado el 24-11-2026. Va al final para no cambiar la numeración de los puntos anteriores.
+
+Para qué sirve: es el equivalente de Search Console para Bing. Bing tiene poco tráfico propio en Chile, pero su índice alimenta la búsqueda de ChatGPT y de Copilot, así que es la vía más directa para que esos asistentes conozcan el sitio.
+
+Se hace después de verificar Search Console (punto 2) y toma unos cinco minutos:
+
+1. Entrar a https://www.bing.com/webmasters con una cuenta de Google o de Microsoft.
+2. Elegir **Importar desde Google Search Console** y autorizar el acceso.
+3. Seleccionar `velasdevas.cl`. Queda verificado sin tocar el DNS.
+4. Revisar en Sitemaps que aparezca `https://www.velasdevas.cl/sitemap.xml`; si no, agregarlo a mano.

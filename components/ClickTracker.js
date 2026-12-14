@@ -24,7 +24,9 @@ export default function ClickTracker() {
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 60);
-      const base = { pagina, texto };
+      // page_path es el nombre que espera Google Ads; `pagina` se mantiene para
+      // no cortar el historial de los informes que ya la usan.
+      const base = { page_path: pagina, pagina, texto };
       if (href.includes('wa.me/') || href.includes('api.whatsapp.com')) {
         track('click_whatsapp', base);
       } else if (href.startsWith('tel:')) {
