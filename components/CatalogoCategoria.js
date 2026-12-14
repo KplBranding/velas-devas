@@ -15,7 +15,7 @@ import { getLenis } from '../lib/motion/engine';
 import ProductCard from './ProductCard';
 import ConfiguradorVelones from './ConfiguradorVelones';
 import TablaPrecios from './TablaPrecios';
-import { aplicaMinimo, MINIMO_TEXTO } from '../lib/pedidoMinimo';
+import { aplicaMinimo, MINIMO_TEXTO, DESPACHO_TEXTO } from '../lib/pedidoMinimo';
 import AnimatedText from './AnimatedText';
 import ComoCotizar from './ComoCotizar';
 import LeyendaColores from './LeyendaColores';
@@ -239,11 +239,12 @@ export default function CatalogoCategoria({ categoria, productos }) {
             >
               {landing.catalogoIntro}
             </p>
-            {aplicaMinimo(categoria.slug) && (
-              <p data-reveal-up className="type-label mt-4">
-                Venta mayorista · Pedido mínimo {MINIMO_TEXTO} neto (+ IVA)
-              </p>
-            )}
+            <p data-reveal-up className="type-label mt-4 leading-relaxed">
+              {aplicaMinimo(categoria.slug) &&
+                `Venta mayorista · Pedido mínimo ${MINIMO_TEXTO} neto · `}
+              Despacho gratis en la Región Metropolitana desde {DESPACHO_TEXTO}{' '}
+              neto
+            </p>
             <ComoCotizar />
           </div>
         </div>

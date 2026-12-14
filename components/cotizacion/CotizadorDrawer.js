@@ -6,7 +6,7 @@ import { useCotizacion } from '../../context/CotizacionContext';
 import { EMPRESA } from '../../lib/categorias';
 import { clp } from '../../lib/utils';
 import { track } from '../../lib/analytics';
-import { estadoMinimo, MINIMO_TEXTO } from '../../lib/pedidoMinimo';
+import { estadoMinimo, MINIMO_TEXTO, DESPACHO_TEXTO } from '../../lib/pedidoMinimo';
 
 // Arma el texto del pedido para WhatsApp / correo.
 function construirMensaje(items, datos, tot) {
@@ -27,7 +27,10 @@ function construirMensaje(items, datos, tot) {
   }${datos.email ? `\n${datos.email}` : ''}${
     datos.telefono ? `\n${datos.telefono}` : ''
   }${datos.comentario ? `\n\n${datos.comentario}` : ''}`;
-  return `Hola Velas Devas, quiero hacer este pedido:\n\n${lineas}${totales}${cliente}`;
+  const despacho = tot.despachoGratis
+    ? `\n\nDespacho: gratis si la entrega es en la Región Metropolitana (pedido sobre ${DESPACHO_TEXTO} neto).`
+    : '';
+  return `Hola Velas Devas, quiero hacer este pedido:\n\n${lineas}${totales}${despacho}${cliente}`;
 }
 
 function Campo({ label, ...props }) {
@@ -94,7 +97,12 @@ export default function CotizadorDrawer() {
 
   const enviarWhatsApp = () => {
     registrarEnvio('whatsapp');
-    const msg = construirMensaje(items, datos, { subtotalNeto, iva, total });
+    const msg = construirMensaje(items, datos, {
+      subtotalNeto,
+      iva,
+      total,
+      despachoGratis: minimo.despachoGratis,
+    });
     window.open(
       `https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(msg)}`,
       '_blank'
@@ -102,7 +110,12 @@ export default function CotizadorDrawer() {
   };
   const enviarCorreo = () => {
     registrarEnvio('correo');
-    const msg = construirMensaje(items, datos, { subtotalNeto, iva, total });
+    const msg = construirMensaje(items, datos, {
+      subtotalNeto,
+      iva,
+      total,
+      despachoGratis: minimo.despachoGratis,
+    });
     const subject = `Pedido — ${datos.nombre || 'Nuevo cliente'}`;
     window.location.href = `mailto:${EMPRESA.email}?subject=${encodeURIComponent(
       subject
@@ -260,7 +273,7 @@ export default function CotizadorDrawer() {
                       * Algunos ítems tienen precio a confirmar.
                     </p>
                   )}
-                  {minimo.aplica && <AvisoMinimo minimo={minimo} />}
+                  <AvisoMinimo minimo={minimo} />
                   <button
                     onClick={() => setVista('formulario')}
                     disabled={!minimo.cumple}
@@ -363,27 +376,50 @@ export default function CotizadorDrawer() {
   );
 }
 
-// Avance hacia el pedido mínimo mayorista (Banquetería y Funerarias).
+// Avance del pedido: primero el mínimo mayorista (Banquetería y Funerarias) y
+// después el despacho gratis en la Región Metropolitana (todas las categorías).
 function AvisoMinimo({ minimo }) {
   return (
     <div className="mb-4" role="status" aria-live="polite">
-      <div className="h-[3px] bg-border-default rounded-full overflow-hidden">
+      <div className="relative h-[3px] bg-border-default rounded-full">
         <div
-          className="h-full bg-accent-mid transition-[width] duration-[var(--dur-base)]"
+          className="h-full bg-accent-mid rounded-full transition-[width] duration-[var(--dur-base)]"
           style={{ width: `${Math.round(minimo.avance * 100)}%` }}
         />
+        {minimo.aplica && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-[3px] h-[9px] w-px bg-text-muted"
+            style={{ left: `${minimo.marcaMinimo * 100}%` }}
+          />
+        )}
       </div>
       <p className="font-sans text-[13px] text-text-body mt-2 leading-snug">
-        {minimo.cumple ? (
-          <>Pedido mínimo de {MINIMO_TEXTO} neto alcanzado.</>
-        ) : (
+        {!minimo.cumple ? (
           <>
             Venta mayorista: el pedido mínimo es de {MINIMO_TEXTO} neto.{' '}
             <strong className="font-bold text-text-primary">
               Te faltan {clp(minimo.falta)}.
             </strong>
           </>
+        ) : !minimo.despachoGratis ? (
+          <>
+            {minimo.aplica && 'Pedido mínimo alcanzado. '}
+            <strong className="font-bold text-text-primary">
+              Te faltan {clp(minimo.faltaDespacho)}
+            </strong>{' '}
+            para despacho gratis en la Región Metropolitana.
+          </>
+        ) : (
+          <strong className="font-bold text-text-primary">
+            Despacho gratis en la Región Metropolitana.
+          </strong>
         )}
+      </p>
+      <p className="type-label mt-1.5 leading-snug">
+        {!minimo.despachoGratis &&
+          `RM bajo ${DESPACHO_TEXTO} neto: despacho con costo a evaluar. `}
+        Regiones: envío por Starken, por pagar.
       </p>
     </div>
   );
