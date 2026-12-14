@@ -6,6 +6,7 @@ import { useCotizacion } from '../../context/CotizacionContext';
 import { EMPRESA } from '../../lib/categorias';
 import { clp } from '../../lib/utils';
 import { track } from '../../lib/analytics';
+import { estadoMinimo, MINIMO_TEXTO } from '../../lib/pedidoMinimo';
 
 // Arma el texto del pedido para WhatsApp / correo.
 function construirMensaje(items, datos, tot) {
@@ -69,8 +70,11 @@ export default function CotizadorDrawer() {
   };
   const set = (k) => (e) => setDatos((d) => ({ ...d, [k]: e.target.value }));
 
+  const minimo = estadoMinimo(items, subtotalNeto);
+
   const puedeEnviar =
     items.length > 0 &&
+    minimo.cumple &&
     datos.nombre.trim() &&
     (datos.email.trim() || datos.telefono.trim());
 
@@ -256,9 +260,11 @@ export default function CotizadorDrawer() {
                       * Algunos ítems tienen precio a confirmar.
                     </p>
                   )}
+                  {minimo.aplica && <AvisoMinimo minimo={minimo} />}
                   <button
                     onClick={() => setVista('formulario')}
-                    className="btn-primary w-full text-center"
+                    disabled={!minimo.cumple}
+                    className="btn-primary w-full text-center disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Hacer mi pedido
                   </button>
@@ -323,6 +329,7 @@ export default function CotizadorDrawer() {
                     paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
                   }}
                 >
+                  {minimo.aplica && !minimo.cumple && <AvisoMinimo minimo={minimo} />}
                   <button
                     onClick={enviarWhatsApp}
                     disabled={!puedeEnviar}
@@ -353,6 +360,32 @@ export default function CotizadorDrawer() {
         </>
       )}
     </AnimatePresence>
+  );
+}
+
+// Avance hacia el pedido mínimo mayorista (Banquetería y Funerarias).
+function AvisoMinimo({ minimo }) {
+  return (
+    <div className="mb-4" role="status" aria-live="polite">
+      <div className="h-[3px] bg-border-default rounded-full overflow-hidden">
+        <div
+          className="h-full bg-accent-mid transition-[width] duration-[var(--dur-base)]"
+          style={{ width: `${Math.round(minimo.avance * 100)}%` }}
+        />
+      </div>
+      <p className="font-sans text-[13px] text-text-body mt-2 leading-snug">
+        {minimo.cumple ? (
+          <>Pedido mínimo de {MINIMO_TEXTO} neto alcanzado.</>
+        ) : (
+          <>
+            Venta mayorista: el pedido mínimo es de {MINIMO_TEXTO} neto.{' '}
+            <strong className="font-bold text-text-primary">
+              Te faltan {clp(minimo.falta)}.
+            </strong>
+          </>
+        )}
+      </p>
+    </div>
   );
 }
 

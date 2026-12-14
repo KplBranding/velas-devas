@@ -9,11 +9,11 @@ import { SITE_URL } from '../lib/seo';
 // hace que los buscadores dejen de confiar en ella.
 const RUTAS = [
   { path: '', priority: 1, modificado: '2026-11-17' },
-  { path: '/banqueteria', priority: 0.9, modificado: '2026-11-23' },
-  { path: '/religiosas', priority: 0.9, modificado: '2026-11-23' },
-  { path: '/funerarias', priority: 0.9, modificado: '2026-11-23' },
+  { path: '/banqueteria', priority: 0.9, modificado: '2026-12-14' },
+  { path: '/religiosas', priority: 0.9, modificado: '2026-12-14' },
+  { path: '/funerarias', priority: 0.9, modificado: '2026-12-14' },
   { path: '/nosotros', priority: 0.6, modificado: '2026-11-17' },
-  { path: '/contacto', priority: 0.6, modificado: '2026-11-17' },
+  { path: '/contacto', priority: 0.6, modificado: '2026-12-14' },
   { path: '/privacidad', priority: 0.3, modificado: '2026-11-18' },
 ];
 

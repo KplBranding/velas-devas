@@ -1,6 +1,7 @@
 import ContactForm from '../../../components/ContactForm';
 import AnimatedText from '../../../components/AnimatedText';
 import { EMPRESA } from '../../../lib/categorias';
+import { MINIMO_TEXTO } from '../../../lib/pedidoMinimo';
 import { buildMeta, breadcrumbLd, paginaLd } from '../../../lib/seo';
 import JsonLd from '../../../components/JsonLd';
 
@@ -105,7 +106,8 @@ export default function ContactoPage() {
               <Dato label="Horario" valor="Lunes a viernes · 9:00 – 18:00" />
               <p className="type-body pt-1">
                 Atendemos únicamente pedidos mayoristas para banquetería,
-                iglesias y funerarias.
+                iglesias y funerarias. En banquetería y funerarias el pedido
+                mínimo es de {MINIMO_TEXTO} neto.
               </p>
             </div>
           </aside>
