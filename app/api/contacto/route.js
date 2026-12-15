@@ -49,9 +49,11 @@ export async function POST(request) {
     if (!limitePorIp('contacto:' + ipDe(request), 5, 10 * 60 * 1000)) return respuestaLimite();
     if (await superaTopeGlobal('contacto', 30, 10)) return respuestaLimite();
 
-    await guardarLead({ tipo: 'contacto', ...datos });
-    await guardarEvento('enviar_formulario', { rubro: datos.rubro });
-    await enviarCorreoContacto(datos);
+    const [lead] = await Promise.all([
+      guardarLead({ tipo: 'contacto', ...datos }),
+      guardarEvento('enviar_formulario', { rubro: datos.rubro }),
+    ]);
+    await enviarCorreoContacto(datos, { guardado: lead.ok });
 
     return Response.json({ ok: true });
   } catch (e) {

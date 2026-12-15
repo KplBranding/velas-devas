@@ -1,4 +1,5 @@
 import { guardarLead, guardarEvento } from '../../../lib/supabase';
+import { enviarCorreoDescarga } from '../../../lib/email';
 import { CATEGORIAS } from '../../../lib/categorias';
 import {
   CAMPO_TRAMPA,
@@ -12,8 +13,9 @@ import {
 
 // Descarga del catálogo con precios (lead-gated). Recibe { empresa, rut, email,
 // categoria } tras validar el formulario en el cliente. Guarda el lead + un
-// evento de actividad en Supabase (si está configurado; si no, responde ok igual
-// para no romper la entrega del PDF).
+// evento de actividad en Supabase y avisa por correo al equipo, de modo que el
+// dato no se pierda si la base falla. Responde ok aunque ambos fallen, para no
+// romper la entrega del PDF.
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -40,8 +42,18 @@ export async function POST(request) {
     if (!limitePorIp('catalogo:' + ipDe(request), 5, 10 * 60 * 1000)) return respuestaLimite();
     if (await superaTopeGlobal('pdf', 60, 10)) return respuestaLimite();
 
-    await guardarLead({ tipo: 'pdf', empresa, rut, email, categoria });
-    await guardarEvento('descargar_pdf', { categoria });
+    const [lead] = await Promise.all([
+      guardarLead({ tipo: 'pdf', empresa, rut, email, categoria }),
+      guardarEvento('descargar_pdf', { categoria }),
+    ]);
+    // Máximo 20 avisos cada 10 minutos en total: un envío masivo de descargas no
+    // debe agotar la cuota de correo que usa el formulario de contacto.
+    if (limitePorIp('correo-pdf', 20, 10 * 60 * 1000)) {
+      await enviarCorreoDescarga(
+        { empresa, rut, email, categoria: CATEGORIAS[categoria]?.nombre },
+        { guardado: lead.ok }
+      );
+    }
 
     return Response.json({ ok: true });
   } catch (e) {
