@@ -242,7 +242,7 @@ export default function CatalogoCategoria({ categoria, productos }) {
             <p data-reveal-up className="type-label mt-4 leading-relaxed">
               {aplicaMinimo(categoria.slug) &&
                 `Venta mayorista · Pedido mínimo ${MINIMO_TEXTO} neto · `}
-              Despacho gratis en la Región Metropolitana desde {DESPACHO_TEXTO}{' '}
+              Despacho gratis dentro de Américo Vespucio desde {DESPACHO_TEXTO}{' '}
               neto
             </p>
             <ComoCotizar />

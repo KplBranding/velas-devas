@@ -6,7 +6,12 @@ import { useCotizacion } from '../../context/CotizacionContext';
 import { EMPRESA } from '../../lib/categorias';
 import { clp } from '../../lib/utils';
 import { track } from '../../lib/analytics';
-import { estadoMinimo, MINIMO_TEXTO, DESPACHO_TEXTO } from '../../lib/pedidoMinimo';
+import {
+  estadoMinimo,
+  MINIMO_TEXTO,
+  DESPACHO_TEXTO,
+  DESPACHO_ZONA,
+} from '../../lib/pedidoMinimo';
 
 // Arma el texto del pedido para WhatsApp / correo.
 function construirMensaje(items, datos, tot) {
@@ -26,9 +31,9 @@ function construirMensaje(items, datos, tot) {
     datos.empresa ? ` · ${datos.empresa}` : ''
   }${datos.email ? `\n${datos.email}` : ''}${
     datos.telefono ? `\n${datos.telefono}` : ''
-  }${datos.comentario ? `\n\n${datos.comentario}` : ''}`;
+  }\nComuna de despacho: ${datos.comuna.trim()}${datos.comentario ? `\n\n${datos.comentario}` : ''}`;
   const despacho = tot.despachoGratis
-    ? `\n\nDespacho: gratis si la entrega es en la Región Metropolitana (pedido sobre ${DESPACHO_TEXTO} neto).`
+    ? `\n\nDespacho: gratis si la entrega es ${DESPACHO_ZONA} (pedido desde ${DESPACHO_TEXTO} neto).`
     : '';
   return `Hola Velas Devas, quiero hacer este pedido:\n\n${lineas}${totales}${despacho}${cliente}`;
 }
@@ -64,6 +69,7 @@ export default function CotizadorDrawer() {
     empresa: '',
     email: '',
     telefono: '',
+    comuna: '',
     comentario: '',
   });
 
@@ -79,6 +85,7 @@ export default function CotizadorDrawer() {
     items.length > 0 &&
     minimo.cumple &&
     datos.nombre.trim() &&
+    datos.comuna.trim() &&
     (datos.email.trim() || datos.telefono.trim());
 
   // Registra el evento en GA4 (track) y en Supabase (panel /admin), sin bloquear.
@@ -321,6 +328,14 @@ export default function CotizadorDrawer() {
                     onChange={set('telefono')}
                     placeholder="+56 9 ..."
                   />
+                  <Campo
+                    label="Comuna de despacho *"
+                    value={datos.comuna}
+                    onChange={set('comuna')}
+                    placeholder="Ej.: Providencia"
+                    required
+                    maxLength={80}
+                  />
                   <label className="block">
                     <span className="type-label">Comentario</span>
                     <textarea
@@ -332,7 +347,8 @@ export default function CotizadorDrawer() {
                     />
                   </label>
                   <p className="type-label">
-                    * Indica al menos un medio de contacto (email o teléfono).
+                    * Indica tu nombre, la comuna de despacho y al menos un medio de
+                    contacto (email o teléfono).
                   </p>
                 </div>
 
@@ -377,7 +393,7 @@ export default function CotizadorDrawer() {
 }
 
 // Avance del pedido: primero el mínimo mayorista (Banquetería y Funerarias) y
-// después el despacho gratis en la Región Metropolitana (todas las categorías).
+// después el despacho gratis dentro de Américo Vespucio (todas las categorías).
 function AvisoMinimo({ minimo }) {
   return (
     <div className="mb-4" role="status" aria-live="polite">
@@ -408,18 +424,17 @@ function AvisoMinimo({ minimo }) {
             <strong className="font-bold text-text-primary">
               Te faltan {clp(minimo.faltaDespacho)}
             </strong>{' '}
-            para despacho gratis en la Región Metropolitana.
+            para despacho gratis {DESPACHO_ZONA}.
           </>
         ) : (
           <strong className="font-bold text-text-primary">
-            Despacho gratis en la Región Metropolitana.
+            Despacho gratis {DESPACHO_ZONA}.
           </strong>
         )}
       </p>
       <p className="type-label mt-1.5 leading-snug">
-        {!minimo.despachoGratis &&
-          `RM bajo ${DESPACHO_TEXTO} neto: despacho con costo a evaluar. `}
-        Regiones: envío por Starken, por pagar.
+        Resto de la RM: despacho con costo a evaluar. Regiones: envío por
+        Starken, por pagar.
       </p>
     </div>
   );
