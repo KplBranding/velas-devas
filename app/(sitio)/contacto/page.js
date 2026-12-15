@@ -1,7 +1,7 @@
 import ContactForm from '../../../components/ContactForm';
 import AnimatedText from '../../../components/AnimatedText';
 import { EMPRESA } from '../../../lib/categorias';
-import { MINIMO_TEXTO } from '../../../lib/pedidoMinimo';
+import { MINIMO_TEXTO, DESPACHO_TEXTO } from '../../../lib/pedidoMinimo';
 import { buildMeta, breadcrumbLd, paginaLd } from '../../../lib/seo';
 import JsonLd from '../../../components/JsonLd';
 
@@ -108,6 +108,11 @@ export default function ContactoPage() {
                 Atendemos únicamente pedidos mayoristas para banquetería,
                 iglesias y funerarias. En banquetería y funerarias el pedido
                 mínimo es de {MINIMO_TEXTO} neto.
+              </p>
+              <p className="type-body">
+                Despacho gratis en la Región Metropolitana en pedidos desde{' '}
+                {DESPACHO_TEXTO} neto. A regiones enviamos por Starken, con el
+                envío por pagar.
               </p>
             </div>
           </aside>
