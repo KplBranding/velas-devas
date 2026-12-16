@@ -30,7 +30,7 @@ const PATH = '/cirios-pascuales';
 export const metadata = buildMeta({
   title: `${NOMBRE} | Semana Santa ${SEMANA_SANTA.anio}`,
   description:
-    'Cirios pascuales decorados a mano en Santiago. Blanco o amarillo pascual. Por unidad o por mayor para parroquias y colegios. Cotiza por WhatsApp.',
+    'Cirios pascuales decorados a mano en Santiago. Marfil o amarillo pascual. Por unidad o por mayor para parroquias y colegios. Cotiza por WhatsApp.',
   path: PATH,
 });
 
@@ -67,7 +67,7 @@ export default function CiriosPascualesPage() {
               Cirios pascuales decorados para Semana Santa {SEMANA_SANTA.anio}
             </AnimatedText>
             <p className="type-body text-[16px] mt-5 max-w-md">
-              Fabricantes en Santiago. Decorados a mano, en blanco o amarillo
+              Fabricantes en Santiago. Decorados a mano, en marfil o amarillo
               pascual. Venta por unidad y por mayor para parroquias, colegios y
               comunidades.
             </p>
@@ -203,13 +203,13 @@ export default function CiriosPascualesPage() {
       {/* ── Colores ── */}
       <section className="bg-bg-base pt-16 md:pt-24">
         <div className="max-w-6xl mx-auto px-5 md:px-8 pb-10 md:pb-12 md:flex md:items-end md:justify-between md:gap-16">
-          <h2 className={`${TITULO_SECCION} max-w-md`}>Tres tonos de cirio</h2>
+          <h2 className={`${TITULO_SECCION} max-w-md`}>Dos tonos de cirio</h2>
           <p className="type-body text-[15px] mt-4 md:mt-0 max-w-md">
             El rojo, el dorado y los demás colores van en la decoración, no en
             la cera.
           </p>
         </div>
-        <ul className="grid md:grid-cols-3">
+        <ul className="grid md:grid-cols-2">
           {COLORES_CIRIO.map((c) => (
             <li
               key={c.nombre}

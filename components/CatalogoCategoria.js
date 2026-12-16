@@ -283,7 +283,7 @@ export default function CatalogoCategoria({ categoria, productos }) {
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
-            {hayGrupos && <LeyendaColores className="hidden md:flex" />}
+            {hayGrupos && <LeyendaColores colores={categoria.colores} className="hidden md:flex" />}
             <DescargarCatalogo pdf={categoria.pdf} categoria={categoria.slug} />
           </div>
         </div>

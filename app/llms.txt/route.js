@@ -64,7 +64,7 @@ export function GET() {
     '- Venta: únicamente pedidos mayoristas; no hay venta al detalle ni pago en línea. Los pedidos se arman en el sitio y se envían como solicitud de cotización.',
     `- Pedido mínimo: ${MINIMO_TEXTO} neto (+ IVA) en banquetería y funerarias. La línea religiosa admite pedidos por unidad.`,
     `- Despacho: gratis ${DESPACHO_ZONA} (Santiago) en pedidos desde ${DESPACHO_TEXTO} neto; bajo ese monto, o en el resto de la Región Metropolitana, con costo a evaluar. A regiones, envío por Starken por pagar.`,
-    '- Colores de la cera: blanco nieve y marfil; la línea religiosa suma el amarillo pascual, un tono más dorado. Los diseños a color son impresiones o adhesivos sobre la vela.',
+    '- Colores de la cera: blanco nieve y marfil en banquetería y funerarias; marfil y amarillo pascual (un tono más dorado) en la línea religiosa. Los diseños a color son impresiones o adhesivos sobre la vela.',
     '',
     '## Páginas',
     '',

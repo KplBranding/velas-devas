@@ -36,7 +36,7 @@ export default function ConfiguradorVelones({
   );
 
   // Galería: hasta 6 fotos reales. Cada entrada puede ser un string (ruta) o un
-  // objeto { src, color } para mostrar el color (marfil / blanco nieve) por foto.
+  // objeto { src, color } para mostrar el color (marfil / amarillo pascual) por foto.
   const fotos = galeria
     .slice(0, 6)
     .map((f) => (typeof f === 'string' ? { src: f } : f));
@@ -59,7 +59,7 @@ export default function ConfiguradorVelones({
 
   const prod = diams[di];
   const alt = prod.alturas[ai] || prod.alturas[0];
-  const color = prod.color_nombre || 'Blanco nieve';
+  const color = prod.color_nombre || 'Marfil';
 
   const seleccionarDiametro = (i) => {
     setDi(i);
