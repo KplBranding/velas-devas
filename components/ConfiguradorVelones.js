@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCotizacion } from '../context/CotizacionContext';
 import { clp } from '../lib/utils';
 
@@ -19,6 +20,7 @@ export default function ConfiguradorVelones({
   eyebrow,
   titulo,
   lead,
+  enlace,
 }) {
   const { agregar } = useCotizacion();
 
@@ -220,6 +222,14 @@ export default function ConfiguradorVelones({
             {lead ||
               'Un solo producto, todas sus medidas. Elige el diámetro y el alto que necesitas: el precio se ajusta al instante.'}
           </p>
+          {enlace && (
+            <Link
+              href={enlace.href}
+              className="inline-block mt-4 py-1 font-sans text-[13px] font-bold text-accent-mid underline underline-offset-4 hover:text-text-primary transition-colors"
+            >
+              {enlace.texto}
+            </Link>
+          )}
 
           {/* Diámetro */}
           <div className="mt-8">

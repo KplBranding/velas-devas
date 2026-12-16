@@ -312,6 +312,7 @@ export default function CatalogoCategoria({ categoria, productos }) {
                   eyebrow={seg.eyebrow}
                   titulo={seg.titulo}
                   lead={seg.lead}
+                  enlace={seg.enlace}
                 />
               </div>
             );

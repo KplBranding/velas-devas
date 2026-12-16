@@ -11,7 +11,18 @@ const CAMPO =
   'w-full bg-transparent border border-border-default rounded-[4px] px-3 py-2.5 font-sans text-[13px] font-light text-text-primary placeholder:text-text-muted focus:outline-none focus:border-gold transition-colors';
 const ETIQUETA = 'block type-label mb-1.5 text-text-body';
 
-export default function ContactForm() {
+// Dos variantes del mismo formulario (mismo envío, misma ruta /api/contacto):
+//   contacto    → la de /contacto: empresa, rubro y mensaje obligatorio.
+//   cotizacion  → páginas de destino: institución, comuna y medida/cantidad
+//                 (obligatoria); el mensaje es opcional y el rubro viene fijo.
+// `asunto` encabeza el mensaje que recibe el equipo, para saber qué se cotiza.
+export default function ContactForm({
+  variante = 'contacto',
+  rubro = 'Banquetería',
+  leadType = 'formulario_contacto',
+  asunto = '',
+}) {
+  const cotizacion = variante === 'cotizacion';
   const [enviado, setEnviado] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState(false);
@@ -19,8 +30,10 @@ export default function ContactForm() {
     nombre: '',
     empresa: '',
     email: '',
-    rubro: 'Banquetería',
+    rubro,
     telefono: '',
+    comuna: '',
+    medida: '',
     mensaje: '',
     [CAMPO_TRAMPA]: '',
   });
@@ -34,7 +47,8 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     // El mensaje es obligatorio: no permitir enviar en blanco (ni solo espacios).
-    if (!form.mensaje.trim()) {
+    // En cotización lo obligatorio es medida/cantidad (validado por el navegador).
+    if (!cotizacion && !form.mensaje.trim()) {
       const el = mensajeRef.current;
       if (el) {
         el.setCustomValidity(MSG_VACIO);
@@ -45,19 +59,32 @@ export default function ContactForm() {
     setEnviando(true);
     setError(false);
     track('enviar_formulario', { rubro: form.rubro });
+    // Comuna y medida viajan dentro del mensaje: así llegan al correo y al panel
+    // /admin sin cambiar la base de datos.
+    const { comuna, medida, ...datos } = form;
+    if (cotizacion) {
+      datos.mensaje = [
+        asunto,
+        `Comuna o ciudad: ${comuna.trim()}`,
+        `Medida y cantidad: ${medida.trim()}`,
+        form.mensaje.trim() && `\n${form.mensaje.trim()}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
     try {
       const r = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(datos),
       });
       if (!r.ok) throw new Error();
       // Conversión: solo cuando el envío se confirmó (enviar_formulario se
       // dispara al intentar; generate_lead, al lograrlo).
       // rubro va sin tildes ni mayúsculas (banqueteria, religiosas, funerarias,
       // otro) para que GA4 y Google Ads lo agrupen sin variantes.
-      const rubro = form.rubro.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-      track('generate_lead', { lead_type: 'formulario_contacto', rubro });
+      const rubroGa = form.rubro.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      track('generate_lead', { lead_type: leadType, rubro: rubroGa });
       setEnviado(true);
     } catch {
       setError(true);
@@ -115,7 +142,7 @@ export default function ContactForm() {
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label className={ETIQUETA} htmlFor="empresa">
-            Empresa
+            {cotizacion ? 'Institución' : 'Empresa'}
           </label>
           <input
             id="empresa"
@@ -124,9 +151,28 @@ export default function ContactForm() {
             value={form.empresa}
             onChange={update('empresa')}
             className={CAMPO}
-            placeholder="Nombre de tu empresa"
+            placeholder={
+              cotizacion ? 'Parroquia, colegio, comunidad o tienda' : 'Nombre de tu empresa'
+            }
           />
         </div>
+        {cotizacion ? (
+          <div>
+            <label className={ETIQUETA} htmlFor="comuna">
+              Comuna o ciudad
+            </label>
+            <input
+              id="comuna"
+              type="text"
+              required
+              maxLength={120}
+              value={form.comuna}
+              onChange={update('comuna')}
+              className={CAMPO}
+              placeholder="Ej.: Providencia"
+            />
+          </div>
+        ) : (
         <div>
           <label className={ETIQUETA} htmlFor="rubro">
             Rubro
@@ -143,6 +189,7 @@ export default function ContactForm() {
             <option>Otro</option>
           </select>
         </div>
+        )}
       </div>
 
       <div className="grid sm:grid-cols-2 gap-5">
@@ -177,15 +224,33 @@ export default function ContactForm() {
         </div>
       </div>
 
+      {cotizacion && (
+        <div>
+          <label className={ETIQUETA} htmlFor="medida">
+            Medida y cantidad aproximada
+          </label>
+          <input
+            id="medida"
+            type="text"
+            required
+            maxLength={300}
+            value={form.medida}
+            onChange={update('medida')}
+            className={CAMPO}
+            placeholder="Ej.: 1 cirio de Ø 8 × 80 cm y 50 de Ø 3,6 × 20 cm"
+          />
+        </div>
+      )}
+
       <div>
         <label className={ETIQUETA} htmlFor="mensaje">
-          Mensaje / cantidad estimada
+          {cotizacion ? 'Mensaje (opcional)' : 'Mensaje / cantidad estimada'}
         </label>
         <textarea
           id="mensaje"
           ref={mensajeRef}
-          required
-          maxLength={4000}
+          required={!cotizacion}
+          maxLength={cotizacion ? 3400 : 4000}
           rows={4}
           value={form.mensaje}
           onChange={(e) => {
@@ -194,7 +259,11 @@ export default function ContactForm() {
           }}
           onInvalid={(e) => e.currentTarget.setCustomValidity(MSG_VACIO)}
           className={`${CAMPO} resize-none`}
-          placeholder="Cuéntanos qué formatos y cantidades necesitas"
+          placeholder={
+            cotizacion
+              ? 'Color, fecha en que lo necesitas u otro detalle'
+              : 'Cuéntanos qué formatos y cantidades necesitas'
+          }
         />
       </div>
 
@@ -204,7 +273,7 @@ export default function ContactForm() {
           disabled={enviando}
           className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {enviando ? 'Enviando…' : 'Enviar solicitud'}
+          {enviando ? 'Enviando…' : cotizacion ? 'Pedir cotización' : 'Enviar solicitud'}
         </button>
         {error && (
           <p className="text-[12.5px] text-red-500">

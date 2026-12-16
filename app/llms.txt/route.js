@@ -1,5 +1,6 @@
 import { CATEGORIAS, EMPRESA } from '../../lib/categorias';
 import { FAQS } from '../../lib/contenido';
+import { SEMANA_SANTA } from '../../lib/cirios';
 import { MINIMO_TEXTO, DESPACHO_TEXTO, DESPACHO_ZONA } from '../../lib/pedidoMinimo';
 import { SITE_URL } from '../../lib/seo';
 import { clp } from '../../lib/utils';
@@ -68,6 +69,7 @@ export function GET() {
     '## Páginas',
     '',
     ...cats.map((c) => `- [${c.h1 || c.nombre}](${SITE_URL}/${c.slug}): ${c.metaDescripcion || c.descripcion}`),
+    `- [Cirios pascuales decorados para Semana Santa ${SEMANA_SANTA.anio}](${SITE_URL}/cirios-pascuales): medidas, precios y cotización de cirios con Cruz, Alfa y Omega y el año ${SEMANA_SANTA.anio}. Pedidos hasta el ${SEMANA_SANTA.limite} de ${SEMANA_SANTA.anio}.`,
     `- [Nosotros](${SITE_URL}/nosotros): historia y forma de trabajo de la fábrica.`,
     `- [Contacto](${SITE_URL}/contacto): formulario de cotización, teléfono, dirección y horario.`,
     `- [Política de privacidad y cookies](${SITE_URL}/privacidad)`,

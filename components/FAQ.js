@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { FAQS } from '../lib/contenido';
 import AnimatedText from './AnimatedText';
 
-export default function FAQ() {
+export default function FAQ({ faqs = FAQS }) {
   const [abierta, setAbierta] = useState(0);
 
   return (
@@ -20,7 +20,7 @@ export default function FAQ() {
         </AnimatedText>
 
         <div className="border-t border-border-default">
-          {FAQS.map((item, i) => {
+          {faqs.map((item, i) => {
             const open = abierta === i;
             return (
               <div key={i} data-reveal-up className="border-b border-border-default">

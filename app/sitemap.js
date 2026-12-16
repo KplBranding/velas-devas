@@ -10,7 +10,8 @@ import { SITE_URL } from '../lib/seo';
 const RUTAS = [
   { path: '', priority: 1, modificado: '2026-11-17' },
   { path: '/banqueteria', priority: 0.9, modificado: '2026-12-15' },
-  { path: '/religiosas', priority: 0.9, modificado: '2026-12-15' },
+  { path: '/religiosas', priority: 0.9, modificado: '2026-12-16' },
+  { path: '/cirios-pascuales', priority: 0.9, modificado: '2026-12-16' },
   { path: '/funerarias', priority: 0.9, modificado: '2026-12-15' },
   { path: '/nosotros', priority: 0.6, modificado: '2026-11-17' },
   { path: '/contacto', priority: 0.6, modificado: '2026-12-15' },
