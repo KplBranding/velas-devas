@@ -237,7 +237,7 @@ export default function ContactForm({
             value={form.medida}
             onChange={update('medida')}
             className={CAMPO}
-            placeholder="Ej.: 1 cirio de Ø 8 × 80 cm y 50 de Ø 3,6 × 20 cm"
+            placeholder="Ej.: 1 cirio de Ø 8 × 80 cm y 50 de Ø 3,8 × 20 cm"
           />
         </div>
       )}

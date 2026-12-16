@@ -339,7 +339,7 @@
     ]
   },
   {
-    "id": "rel-d38",
+    "id": "rel-d36",
     "categoria": "religiosas",
     "grupo": true,
     "nombre": "Velón 3,6 cm diámetro",
@@ -356,7 +356,24 @@
         "alto": "6",
         "sku": "VD002",
         "neto": 410
-      },
+      }
+    ],
+    "imagenes": [
+      "/images/productos/religiosa-3-8x5-blanca/01.jpg",
+      "/images/productos/religiosa-3-8x5-blanca/02.jpg",
+      "/images/productos/religiosa-3-8x5-blanca/03.jpg"
+    ],
+    "segmento": "normales"
+  },
+  {
+    "id": "rel-d38",
+    "categoria": "religiosas",
+    "grupo": true,
+    "nombre": "Velón 3,8 cm diámetro",
+    "diametro_cm": 3.8,
+    "color": "marfil",
+    "color_nombre": "Marfil",
+    "alturas": [
       {
         "alto": "10",
         "sku": "VD011",
@@ -388,11 +405,7 @@
         "neto": 4500
       }
     ],
-    "imagenes": [
-      "/images/productos/religiosa-3-8x5-blanca/01.jpg",
-      "/images/productos/religiosa-3-8x5-blanca/02.jpg",
-      "/images/productos/religiosa-3-8x5-blanca/03.jpg"
-    ],
+    "imagenes": null,
     "segmento": "normales"
   },
   {
@@ -832,7 +845,20 @@
         "alto": "5",
         "sku": "VD062",
         "neto": 1850
-      },
+      }
+    ],
+    "imagenes": null
+  },
+  {
+    "id": "rel-dec-d38",
+    "categoria": "religiosas",
+    "segmento": "decorados",
+    "grupo": true,
+    "nombre": "Velón decorado 3,8 cm diámetro",
+    "diametro_cm": 3.8,
+    "color": "marfil",
+    "color_nombre": "Marfil",
+    "alturas": [
       {
         "alto": "10",
         "sku": "VD064",
@@ -1004,12 +1030,12 @@
     "imagenes": null
   },
   {
-    "id": "rel-imp-d36",
+    "id": "rel-imp-d38",
     "categoria": "religiosas",
     "segmento": "impresos",
     "grupo": true,
-    "nombre": "Velón impreso 3,6 cm diámetro",
-    "diametro_cm": 3.6,
+    "nombre": "Velón impreso 3,8 cm diámetro",
+    "diametro_cm": 3.8,
     "color": "marfil",
     "color_nombre": "Marfil",
     "alturas": [
