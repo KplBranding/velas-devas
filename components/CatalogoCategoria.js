@@ -260,7 +260,7 @@ export default function CatalogoCategoria({ categoria, productos }) {
           <div className="flex items-center gap-5 overflow-x-auto no-scrollbar">
             {usarConfigurador ? (
               <span className="type-label whitespace-nowrap">
-                Selecciona diámetro y alto abajo
+                Selecciona color, diámetro y alto abajo
               </span>
             ) : (
               <label className="flex items-center gap-2 shrink-0">
@@ -313,6 +313,7 @@ export default function CatalogoCategoria({ categoria, productos }) {
                   titulo={seg.titulo}
                   lead={seg.lead}
                   enlace={seg.enlace}
+                  colores={categoria.colores}
                 />
               </div>
             );

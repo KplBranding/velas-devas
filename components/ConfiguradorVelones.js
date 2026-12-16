@@ -21,6 +21,7 @@ export default function ConfiguradorVelones({
   titulo,
   lead,
   enlace,
+  colores = [], // tonos de cera a elegir: mismo precio y SKU en todos
 }) {
   const { agregar } = useCotizacion();
 
@@ -59,7 +60,9 @@ export default function ConfiguradorVelones({
 
   const prod = diams[di];
   const alt = prod.alturas[ai] || prod.alturas[0];
-  const color = prod.color_nombre || 'Marfil';
+  const [color, setColor] = useState(
+    colores[0]?.nombre || prod.color_nombre || 'Marfil'
+  );
 
   const seleccionarDiametro = (i) => {
     setDi(i);
@@ -231,8 +234,36 @@ export default function ConfiguradorVelones({
             </Link>
           )}
 
+          {/* Color */}
+          {colores.length > 1 && (
+            <div className="mt-8">
+              <div className="flex items-baseline justify-between mb-3">
+                <span className="type-eyebrow">Color</span>
+                <span className="type-label">mismo precio en ambos</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {colores.map((c) => (
+                  <button
+                    key={c.nombre}
+                    type="button"
+                    onClick={() => setColor(c.nombre)}
+                    aria-pressed={c.nombre === color}
+                    className={`inline-flex items-center gap-2 ${chip(c.nombre === color)}`}
+                  >
+                    <span
+                      aria-hidden
+                      className="w-3.5 h-3.5 -my-0.5 rounded-full border border-border-default"
+                      style={{ background: c.hex }}
+                    />
+                    {c.nombre}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Diámetro */}
-          <div className="mt-8">
+          <div className={colores.length > 1 ? 'mt-6' : 'mt-8'}>
             <div className="flex items-baseline justify-between mb-3">
               <span className="type-eyebrow">Diámetro</span>
               <span className="type-label">del velón, en cm</span>
@@ -289,7 +320,7 @@ export default function ConfiguradorVelones({
             )}
           </div>
           <p className="type-label mt-1.5">
-            Ø {prod.label} × {alt.alto} cm{alt.sku ? ` · SKU ${alt.sku}` : ''}
+            {color} · Ø {prod.label} × {alt.alto} cm{alt.sku ? ` · SKU ${alt.sku}` : ''}
           </p>
 
           {/* Cantidad + agregar */}
