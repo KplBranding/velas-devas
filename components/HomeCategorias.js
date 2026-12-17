@@ -22,7 +22,7 @@ export default function HomeCategorias() {
   const [activo, setActivo] = useState(null);
 
   return (
-    <main className="relative md:h-[100svh] w-full md:overflow-hidden bg-black-graphic grain">
+    <main className="relative md:flex-1 md:min-h-0 w-full md:overflow-hidden bg-black-graphic grain">
       {/* Nav absoluto — logo centrado, botón Contacto a la derecha */}
       <nav className="absolute top-0 left-0 right-0 z-40 flex items-center px-5 md:px-10 h-[96px] md:h-[124px]">
         {/* Enlaces a las páginas de empresa: sin ellos la portada solo llevaba a
@@ -91,7 +91,7 @@ export default function HomeCategorias() {
          las tarjetas; en escritorio se superpone centrado a los paneles y
          desaparece al pasar el cursor por uno. */}
       <div
-        className={`relative px-6 pt-[104px] pb-6 text-center overflow-hidden md:pointer-events-none md:absolute md:inset-0 md:z-30 md:flex md:flex-col md:items-center md:justify-center md:py-0 md:overflow-visible md:transition-all md:duration-700 md:ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`relative px-6 pt-[104px] pb-6 text-center overflow-hidden md:pointer-events-none md:absolute md:inset-0 md:z-30 md:flex md:flex-col md:items-center md:justify-center md:pt-0 md:pb-20 md:overflow-visible md:transition-all md:duration-700 md:ease-[cubic-bezier(0.23,1,0.32,1)] ${
           activo !== null ? 'md:opacity-0 md:scale-[0.98]' : 'md:opacity-100 md:scale-100'
         }`}
       >

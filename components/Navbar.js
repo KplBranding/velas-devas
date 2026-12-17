@@ -29,6 +29,7 @@ const SUB_LINKS = [
   { href: '/', label: 'Inicio', exact: true },
   { href: '/banqueteria', label: 'Banquetería', group: 'catalogo' },
   { href: '/religiosas', label: 'Religiosas', group: 'catalogo' },
+  { href: '/cirios-pascuales', label: 'Semana Santa' },
   { href: '/funerarias', label: 'Funerarias', group: 'catalogo' },
   { href: '/nosotros', label: 'Nosotros' },
   { href: '/contacto', label: 'Contacto' },
@@ -79,14 +80,14 @@ export default function Navbar() {
         </Link>
 
         {/* Menú en la misma línea (desktop) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {SUB_LINKS.map((link) => {
             const active = isActive(link);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`font-sans text-[13px] pb-[3px] transition-colors ${
+                className={`font-sans text-[13px] whitespace-nowrap pb-[3px] transition-colors ${
                   active
                     ? 'text-text-primary border-b-active border-gold'
                     : 'text-text-body hover:text-text-primary'
@@ -99,7 +100,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setAbierto(true)}
-            className="relative font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#F5F5EE] bg-graphite hover:bg-[#1F261F] px-4 py-2.5 rounded-[3px] press transition-colors inline-flex items-center gap-2"
+            className="relative whitespace-nowrap font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#F5F5EE] bg-graphite hover:bg-[#1F261F] px-4 py-2.5 rounded-[3px] press transition-colors inline-flex items-center gap-2"
           >
             <IconoBolsa />
             Mi pedido
@@ -112,7 +113,7 @@ export default function Navbar() {
         </nav>
 
         {/* Cotización + hamburguesa (mobile) */}
-        <div className="md:hidden flex items-center gap-0.5 shrink-0 -mr-2">
+        <div className="lg:hidden flex items-center gap-0.5 shrink-0 -mr-2">
           <button
             type="button"
             onClick={() => setAbierto(true)}
@@ -162,11 +163,11 @@ export default function Navbar() {
             aria-hidden="true"
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="md:hidden fixed inset-x-0 bottom-0 top-[112px] bg-black/20 cursor-default"
+            className="lg:hidden fixed inset-x-0 bottom-0 top-[112px] bg-black/20 cursor-default"
           />
           <nav
             id="menu-movil"
-            className="md:hidden flex flex-col px-5 border-t border-border-default bg-bg-base"
+            className="relative lg:hidden flex flex-col px-5 border-t border-border-default bg-bg-base"
           >
             {SUB_LINKS.map((link, i) => {
               const active = isActive(link);

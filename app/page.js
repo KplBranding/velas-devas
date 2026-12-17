@@ -1,4 +1,5 @@
 import HomeCategorias from '../components/HomeCategorias';
+import FranjaSemanaSanta from '../components/FranjaSemanaSanta';
 import { buildMeta } from '../lib/seo';
 
 // Metadata propia del Home (no hereda el default del layout). OG image = la
@@ -11,5 +12,11 @@ export const metadata = buildMeta({
 });
 
 export default function Home() {
-  return <HomeCategorias />;
+  // En escritorio, franja + portada suman exactamente el alto de la pantalla.
+  return (
+    <div className="md:h-[100svh] md:flex md:flex-col">
+      <FranjaSemanaSanta />
+      <HomeCategorias />
+    </div>
+  );
 }

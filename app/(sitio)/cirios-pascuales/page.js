@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import AnimatedText from '../../../components/AnimatedText';
+import BotonVerMedidas from '../../../components/BotonVerMedidas';
 import BotonWhatsApp from '../../../components/BotonWhatsApp';
 import ContactForm from '../../../components/ContactForm';
 import DescargarCatalogo from '../../../components/DescargarCatalogo';
@@ -38,6 +39,9 @@ export const metadata = buildMeta({
 const CIRIOS = productos
   .filter((p) => p.segmento === 'decorados' && p.diametro_cm != null)
   .sort((a, b) => a.diametro_cm - b.diametro_cm);
+// Formato grande para el altar (Ø 10): su precio sale de la misma tabla.
+const ALTAR = CIRIOS.find((p) => p.diametro_cm === 10);
+const DESDE_ALTAR = Math.min(...ALTAR.alturas.map((a) => a.neto));
 const DESDE = Math.min(...CIRIOS.flatMap((p) => p.alturas.map((a) => a.neto)));
 
 // Fondo exacto de las fotos de catálogo: la portada lo continúa y la foto se
@@ -206,7 +210,8 @@ export default function CiriosPascualesPage() {
           <h2 className={`${TITULO_SECCION} max-w-md`}>Dos tonos de cirio</h2>
           <p className="type-body text-[15px] mt-4 md:mt-0 max-w-md">
             El rojo, el dorado y los demás colores van en la decoración, no en
-            la cera.
+            la cera.{' '}
+            <strong className="text-text-primary">Mismo precio en ambos colores.</strong>
           </p>
         </div>
         <ul className="grid md:grid-cols-2">
@@ -224,7 +229,7 @@ export default function CiriosPascualesPage() {
       </section>
 
       {/* ── Cirio para el altar ── */}
-      <section className="relative bg-graphite text-blanco-calido md:min-h-[640px] md:flex md:items-center overflow-hidden">
+      <section id="altar" className="scroll-mt-[112px] relative bg-graphite text-blanco-calido md:min-h-[640px] md:flex md:items-center overflow-hidden">
         <div className="relative aspect-[4/5] md:aspect-auto md:absolute md:inset-0">
           <Image
             src="/images/fotos_web/religiosa_pausa.jpg"
@@ -250,15 +255,26 @@ export default function CiriosPascualesPage() {
             <p className="font-display italic text-[clamp(20px,2.4vw,26px)] leading-snug text-crema-verde mt-5">
               Ø 8 a 10 cm, de 60 a 100 cm de alto
             </p>
+            <p className="font-sans text-[17px] text-blanco-calido mt-3">
+              <strong>Desde {clp(DESDE_ALTAR)} + IVA</strong> en Ø {ALTAR.diametro_cm} cm
+            </p>
             <p className="font-sans text-[15px] leading-[1.8] text-[#EDEFE6] mt-4">
               El cirio grande que se enciende en la Vigilia Pascual, con la
               misma decoración: Cruz, Alfa y Omega y el año {SEMANA_SANTA.anio}.
               Si ya tienes candelabro, dinos su diámetro y lo consideramos en la
               cotización.
             </p>
-            <BotonWhatsApp href={WA_ALTAR} className="btn-light mt-8 w-full sm:w-auto text-center">
-              Cotizar cirio de altar
-            </BotonWhatsApp>
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 text-center">
+              <BotonWhatsApp href={WA_ALTAR} className="btn-light">
+                Cotizar cirio de altar
+              </BotonWhatsApp>
+              <BotonVerMedidas
+                productoId={ALTAR.id}
+                className="btn-light !bg-transparent !text-blanco-calido border border-blanco-calido/60 hover:border-blanco-calido !py-[12px]"
+              >
+                Ver medidas y precios
+              </BotonVerMedidas>
+            </div>
             <p className="font-sans text-[11px] text-[#EDEFE6]/80 mt-6">
               Foto de la edición 2026.
             </p>

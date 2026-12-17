@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useCotizacion } from '../context/CotizacionContext';
 import { clp } from '../lib/utils';
+import { EVENTO_DIAMETRO } from './BotonVerMedidas';
 
 // Tabla de medidas y precios con "Agregar al pedido" en cada fila. Se ve un
 // diámetro a la vez (en celular la lista completa sería muy larga), pero todas
@@ -12,6 +13,14 @@ export default function TablaPedidoCirios({ productos, colores }) {
   const { agregar } = useCotizacion();
   const [diametro, setDiametro] = useState(productos[0].id);
   const [color, setColor] = useState(colores[0].nombre);
+
+  // "Ver medidas y precios" (cirio de altar) llega con el diámetro ya elegido.
+  useEffect(() => {
+    const elegir = (e) =>
+      productos.some((p) => p.id === e.detail) && setDiametro(e.detail);
+    window.addEventListener(EVENTO_DIAMETRO, elegir);
+    return () => window.removeEventListener(EVENTO_DIAMETRO, elegir);
+  }, [productos]);
 
   const etiqueta = (p) => String(p.diametro_cm).replace('.', ',');
 
